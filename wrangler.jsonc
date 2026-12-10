@@ -5,6 +5,8 @@
   "name": "sample-organization",
   "main": "porchlight/worker/index.ts",
   "compatibility_date": "2026-12-04",
+  // Lets the Worker request its own address, which is how it finds the editor's lock (porchlight/worker/access.ts).
+  "compatibility_flags": ["global_fetch_strictly_public"],
   // The site's address on workers.dev. Set to false once the site has a domain of its own.
   "workers_dev": true,
   // Cloudflare would give every version of the Worker its own preview address. The Access rule that protects the editor
