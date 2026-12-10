@@ -1,0 +1,62 @@
+# Managed by Porchlight: it is replaced when Porchlight is updated.
+# Checks the newsletter feed and saves new emails as News posts.
+# Whether they are drafts, published or skipped is set in the editor (News → Newsletter import settings).
+# Started on Fridays by the website's Worker (porchlight/worker/schedule.ts), which stops once today's email is in,
+# or by hand: the editor's "Bring in new emails" button (drafts_only) or Run workflow here.
+name: Import newsletters
+
+on:
+  workflow_dispatch:
+    inputs:
+      drafts_only:
+        description: Save new emails as drafts, whatever the editor's automatic setting is
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-newsletters
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      # For the library that shrinks pictures.
+      - run: npm ci
+      - run: node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/import-newsletters.mjs
+        env:
+          IMPORT_AS_DRAFTS: ${{ inputs.drafts_only }}
+          PUBLISH_LINK_SECRET: ${{ secrets.PUBLISH_LINK_SECRET }}
+          ALERT_FILE: ${{ runner.temp }}/alert.json
+      - name: Save any new posts
+        run: |
+          git add src/data public/images
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import newsletter'
+          # Someone may have saved in the editor while this ran.
+          git pull --rebase
+          git push
+      # Only now, so that every link in the email points at something saved.
+      - name: Send the alert email
+        run: node porchlight/scripts/send-alert.mjs
+        env:
+          ALERT_URL: ${{ secrets.ALERT_URL }}
+          ALERT_KEY: ${{ secrets.ALERT_KEY }}
+          ALERT_FILE: ${{ runner.temp }}/alert.json
+      # Not for the editor's button: whoever pressed it is already there.
+      - name: Report a failed Friday check
+        if: failure() && !inputs.drafts_only
+        run: node porchlight/scripts/send-alert.mjs failed
+        env:
+          ALERT_URL: ${{ secrets.ALERT_URL }}
+          ALERT_KEY: ${{ secrets.ALERT_KEY }}

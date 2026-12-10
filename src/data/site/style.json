@@ -1,0 +1,12 @@
+{
+  "primaryAccent": "#2f5d50",
+  "secondaryAccent": "#a4501f",
+  "backgroundColor": "#ffffff",
+  "surfaceColor": "#f5f3ee",
+  "textColor": "#1a1a1a",
+  "mutedTextColor": "#575757",
+  "headingFont": "Playfair Display",
+  "subheadFont": "Playfair Display",
+  "bodyFont": "Open Sans",
+  "buttonFont": "Open Sans"
+}

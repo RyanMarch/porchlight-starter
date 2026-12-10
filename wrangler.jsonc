@@ -1,0 +1,28 @@
+// One Cloudflare Worker: the site, the editor's save service and timed jobs.
+// Fill in your own values before deploying. Secrets are set in Cloudflare, never here.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sample-organization",
+  "main": "porchlight/worker/index.ts",
+  "compatibility_date": "2026-12-04",
+  // The site's address on workers.dev. Set to false once the site has a domain of its own.
+  "workers_dev": true,
+  // Cloudflare would give every version of the Worker its own preview address. The Access rule that protects the editor
+  // covers one address, so these would be a way around it. Keep this false.
+  "preview_urls": false,
+  // Keep settings added in the Cloudflare dashboard (such as the editor's sign-in) when the site is deployed again.
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/api/admin", "/api/admin/*", "/publish"]
+  },
+  // Timed jobs. Uncomment once the site is deployed and its GitHub repository and secrets exist.
+  // Every trigger runs every job, and each job acts only at its own local time (from site.config.json), in any time zone.
+  // So the schedule just has to fire often enough: 17 and 47 past each hour catches the Friday newsletter email,
+  // and 5 past each hour catches just after midnight (rebuild for posts dated for later) and the 1st-of-month export.
+  "triggers": { "crons": ["5,17,47 * * * *"] },
+  // Storage for the editor: its GitHub connection, and keys added in the editor. Cloudflare creates it on the first deploy.
+  "kv_namespaces": [{ "binding": "SETTINGS" }]
+}

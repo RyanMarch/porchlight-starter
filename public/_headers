@@ -1,0 +1,11 @@
+# Every page: always use the secure address,
+# and don't let other sites show these pages inside a frame. The editor's preview still can.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Frame-Options: SAMEORIGIN
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

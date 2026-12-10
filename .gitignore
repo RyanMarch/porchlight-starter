@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+npm-debug.log*
+.dev.vars
+.dev.vars.*
+.claude/
+export/
+.wrangler/
+
+# Downloaded, not kept here
+porchlight/

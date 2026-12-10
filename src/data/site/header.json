@@ -1,0 +1,28 @@
+{
+  "logo": "/images/logo-placeholder.svg",
+  "logoAlt": "Sample Organization",
+  "navItems": [
+    {
+      "label": "Get Involved",
+      "href": "/get-involved"
+    },
+    {
+      "label": "Officials",
+      "href": "/officials"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "News",
+      "href": "/news"
+    }
+  ],
+  "showCta": true,
+  "ctaLabel": "Join Us"
+}

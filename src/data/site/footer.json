@@ -1,0 +1,32 @@
+{
+  "socialPrompt": "Follow along",
+  "links": [
+    {
+      "label": "Get Involved",
+      "href": "/get-involved"
+    },
+    {
+      "label": "Officials",
+      "href": "/officials"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "News",
+      "href": "/news"
+    },
+    {
+      "label": "Join Us",
+      "href": "/membership"
+    }
+  ],
+  "copyright": "© 2026 Sample Organization",
+  "disclaimer": "",
+  "legalLinks": []
+}

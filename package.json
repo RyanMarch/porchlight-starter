@@ -1,0 +1,19 @@
+{
+  "name": "sample-organization",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node get-porchlight.mjs && node porchlight/scripts/derive-config.mjs && astro build",
+    "check:core": "node porchlight/scripts/check-core-alone.mjs",
+    "check:editor": "node porchlight/scripts/check-boundaries.mjs && node porchlight/scripts/check-dashboard.mjs && node porchlight/scripts/check-schedule.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-newsletter.mjs && node porchlight/scripts/check-election-defaults.mjs && node porchlight/scripts/content-contract.mjs --check && astro build && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-editor.mjs",
+    "export": "node porchlight/scripts/export-site.mjs",
+    "connect-github": "node porchlight/scripts/connect-github.mjs",
+    "setup": "npm ci && node porchlight/scripts/content-contract.mjs",
+    "postinstall": "node get-porchlight.mjs"
+  },
+  "dependencies": {
+    "porchlight": "https://porchlight.ryanmarch.me/releases/porchlight-0.2.1.tgz"
+  }
+}

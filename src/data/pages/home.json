@@ -1,0 +1,21 @@
+{
+  "heroHeadline": "Welcome to Sample Organization",
+  "heroImage": "/images/hero-placeholder.webp",
+  "heroImageAlt": "A plain placeholder picture.",
+  "primaryCtaLabel": "Become a Member",
+  "primaryCtaUrl": "/membership",
+  "secondaryCtaLabel": "Get Involved",
+  "secondaryCtaUrl": "/get-involved",
+  "calloutEyebrow": "Join Us",
+  "calloutHeading": "There is a place for you here",
+  "calloutBody": "Say who you are and how someone new can take part.",
+  "calloutHighlight": "",
+  "newsletterHeading": "Stay in the loop",
+  "missionHeading": "What we do",
+  "missionColumns": [
+    {
+      "heading": "Who we are",
+      "body": "A sentence or two about your group."
+    }
+  ]
+}

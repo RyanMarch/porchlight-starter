@@ -1,0 +1,11 @@
+{
+  "pageHeading": "News",
+  "pageIntro": "Updates from Sample Organization.",
+  "emptyMessage": "No news yet. Check back soon.",
+  "homeHeading": "Latest News",
+  "signupHeading": "Get the whole message",
+  "signupIntro": "Subscribe to get our full newsletter by email.",
+  "archiveSignupHeading": "Get our newsletter",
+  "archiveSignupIntro": "Subscribe to get it by email.",
+  "homeMaxAgeDays": "90"
+}

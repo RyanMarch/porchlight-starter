@@ -1,0 +1,13 @@
+{
+  "title": "Privacy Policy",
+  "slug": "privacy",
+  "status": "draft",
+  "layout": "single",
+  "subtitle": "What this website collects and your choices.",
+  "blocks": [
+    {
+      "type": "richText",
+      "body": "Write what your site collects, then publish this page and link it in the footer."
+    }
+  ]
+}

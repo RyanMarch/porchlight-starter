@@ -1,0 +1,38 @@
+# Managed by Porchlight: it is replaced when Porchlight is updated.
+# Once a month, and whenever someone clicks "Run workflow", saves a full copy of the site's content
+# (posts, pages, lists, photos, an HTML archive and a WordPress import file) as the "Site export" release.
+# Each run replaces the last one. The repo is private, so only people with access to it can download it.
+# What's in it: README.md inside the zip.
+name: Export site content
+
+on:
+  # Started on the 1st of each month, by the website's Worker (porchlight/worker/schedule.ts).
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: export-site
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run export
+      - name: Replace the Site export release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete site-export --cleanup-tag --yes || true
+          gh release create site-export export/site-export.zip \
+            --title "Site export $(date +%Y-%m-%d)" \
+            --notes "A full copy of the website's content. Open README.md inside the zip first. Includes unpublished drafts, so share it only with the board." \
+            --latest=false

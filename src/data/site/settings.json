@@ -1,0 +1,11 @@
+{
+  "organizationName": "Sample Organization",
+  "tagline": "Neighbors working together.",
+  "siteUrl": "https://example.org",
+  "defaultOgImage": "/images/hero-placeholder.webp",
+  "squareUrl": "/membership",
+  "socialLinks": [],
+  "newsletterNote": "Get our news by email.",
+  "notFoundHeading": "We can’t find that page",
+  "notFoundText": "It may have moved, or the address may have a typo. Try one of these instead."
+}
