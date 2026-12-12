@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": { "baseUrl": ".", "paths": { "@content/*": ["src/data/*"], "@siteconfig": ["site.config.json"] } },
+  "compilerOptions": { "noUnusedLocals": true, "noUnusedParameters": true, "baseUrl": ".", "paths": { "@content/*": ["src/data/*"], "@siteconfig": ["site.config.json"] } },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "export"]
 }
