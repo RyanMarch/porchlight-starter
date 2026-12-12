@@ -13,6 +13,6 @@
     "postinstall": "node get-porchlight.mjs"
   },
   "dependencies": {
-    "porchlight": "https://porchlight.ryanmarch.me/releases/porchlight-0.2.7.tgz"
+    "porchlight": "https://porchlight.ryanmarch.me/releases/porchlight-0.2.8.tgz"
   }
 }
