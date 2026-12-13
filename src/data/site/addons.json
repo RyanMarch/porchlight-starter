@@ -1,9 +1,8 @@
 {
   "meetings": false,
-  "elections": true,
-  "officials": true,
-  "newsletter": true,
-  "stylePack": true,
-  "themes": true,
-  "helpCenter": true
+  "elections": false,
+  "officials": false,
+  "newsletter": false,
+  "stylePack": false,
+  "themes": false
 }
