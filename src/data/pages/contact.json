@@ -1,0 +1,47 @@
+{
+  "formId": "contact",
+  "forms": [
+    {
+      "id": "contact",
+      "name": "General contact",
+      "title": "Send a message",
+      "submitLabel": "Send message",
+      "thankYouHeading": "Message sent",
+      "thankYouMessage": "Thank you for reaching out. We’ve received your message and will reply as soon as we can.",
+      "allowAnother": false,
+      "thankYouRedirect": "",
+      "privacyNote": "Your message goes only to our group’s authorized readers. Please don’t include sensitive personal, medical, or financial information.",
+      "fields": [
+        {
+          "label": "Name",
+          "type": "shortText",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "label": "Phone",
+          "type": "phone",
+          "required": false,
+          "validatePhone": true
+        },
+        {
+          "label": "Message",
+          "type": "longText",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "emailNoticesEnabled": false,
+  "emailFrom": "",
+  "emailRecipients": [],
+  "retentionDays": "90",
+  "dailyCap": "50",
+  "turnstileSiteKey": "",
+  "extraBlocks": [],
+  "seo": {}
+}
