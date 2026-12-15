@@ -8,12 +8,15 @@
     "build": "node get-porchlight.mjs && node porchlight/scripts/derive-config.mjs && astro build",
     "check:core": "node porchlight/scripts/check-core-alone.mjs",
     "check:combos": "node porchlight/scripts/check-combos.mjs",
-    "check:editor": "node porchlight/scripts/check-boundaries.mjs && node porchlight/scripts/check-claims.mjs && node porchlight/scripts/check-dashboard.mjs && node porchlight/scripts/check-schedule.mjs && node porchlight/scripts/check-update.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-users.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-newsletter.mjs && node porchlight/scripts/check-election-defaults.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-contact.mjs && node porchlight/scripts/content-contract.mjs --check && astro build && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-editor.mjs",
+    "check:editor": "node porchlight/scripts/check-boundaries.mjs && node porchlight/scripts/check-claims.mjs && node porchlight/scripts/check-dashboard.mjs && node porchlight/scripts/check-schedule.mjs && node porchlight/scripts/check-update.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-users.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-newsletter.mjs && node porchlight/scripts/check-election-defaults.mjs && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-contact.mjs && node porchlight/scripts/check-import.mjs && node porchlight/scripts/check-add-addon.mjs && node porchlight/scripts/content-contract.mjs --check && astro build && node --import ./porchlight/scripts/aliasHook.mjs porchlight/scripts/check-editor.mjs",
     "export": "node porchlight/scripts/export-site.mjs",
+    "import": "node porchlight/scripts/import-site.mjs",
+    "add": "node porchlight/scripts/add-addon.mjs",
+    "check:import": "node porchlight/scripts/check-import.mjs",
     "setup": "npm ci && node porchlight/scripts/content-contract.mjs",
     "postinstall": "node get-porchlight.mjs"
   },
   "dependencies": {
-    "porchlight": "https://porchlight.ryanmarch.me/releases/porchlight-0.4.0.tgz"
+    "porchlight": "https://porchlight.ryanmarch.me/releases/porchlight-0.4.1.tgz"
   }
 }
